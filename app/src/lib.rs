@@ -1,8 +1,8 @@
 pub mod app;
 pub mod log_categories;
 pub mod menus;
-pub mod tabs;
 pub mod misc;
+pub mod tabs;
 mod tick;
 
 pub use app::MyApp;
