@@ -1,6 +1,6 @@
 use crate::MyAppState;
 
-const LICENSES: &str = include_str!("../../../../../LICENSES");
+const LICENSES: &str = include_str!("../../../LICENSES");
 
 impl MyAppState {
     pub(crate) fn render_about_menu(&mut self, ui: &mut egui::Ui) {

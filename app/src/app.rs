@@ -1,8 +1,8 @@
-
 use crate::log_categories::LogCategory;
 use crate::menus::settings_menu::dock_settings::DockSettings;
 use crate::menus::settings_menu::layout_menu::DockSettingsSessionState;
 use crate::menus::settings_menu::layout_menu::SavedLayout;
+use crate::misc::fps_counter::FpsCounter;
 use crate::tabs::{LayoutPresetName, MyAppTabViewer, TabName, get_closed_tabs};
 use chrono;
 use chrono::{Duration, TimeDelta};
@@ -11,7 +11,6 @@ use egui_dock::{DockState, OverlayType};
 use egui_logger::{EguiLogger, TimeFormat, TimePrecision};
 use std::collections::HashMap;
 use std::ops::Div;
-use crate::misc::fps_counter::FpsCounter;
 
 /// MyApp exists for clean program structure. Putting dock_state within MyAppState
 /// doesn't work due to a borrow reference when using egui_dock. In order to render a UI
@@ -134,13 +133,11 @@ impl TickState {
 
 #[derive(serde::Deserialize, serde::Serialize, Clone)]
 pub struct GameState {
-    pub counter: i32
+    pub counter: i32,
 }
 impl Default for GameState {
     fn default() -> Self {
-        Self {
-            counter: 2,
-        }
+        Self { counter: 2 }
     }
 }
 

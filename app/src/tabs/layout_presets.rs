@@ -44,26 +44,30 @@ fn two_panels() -> DockState<TabName> {
     let mut state = DockState::new(vec![RightPanel]);
 
     // Split to the left.
-    let [_, _] = state.main_surface_mut().split_left(NodeIndex::root(), 0.4, vec![LeftPanel]);
+    let [_, _] = state
+        .main_surface_mut()
+        .split_left(NodeIndex::root(), 0.4, vec![LeftPanel]);
 
     state
 }
 
 fn three_panels() -> DockState<TabName> {
-    use TabName::{LeftPanel, RightPanel, Logs, CenterPanel};
+    use TabName::{CenterPanel, LeftPanel, Logs, RightPanel};
 
     let mut state = DockState::new(vec![CenterPanel]);
 
     // Logs goes below it.
-    let [_, _] = state
-        .main_surface_mut()
-        .split_below(NodeIndex::root(), 0.3, vec![Logs]);
+    let [_, _] = state.main_surface_mut().split_below(NodeIndex::root(), 0.3, vec![Logs]);
 
     // Split everything left.
-    let [_, _] = state.main_surface_mut().split_left(NodeIndex::root(), 0.4, vec![LeftPanel]);
+    let [_, _] = state
+        .main_surface_mut()
+        .split_left(NodeIndex::root(), 0.4, vec![LeftPanel]);
 
     // Split everything right.
-    let [_, _] = state.main_surface_mut().split_right(NodeIndex::root(), 0.8, vec![RightPanel]);
+    let [_, _] = state
+        .main_surface_mut()
+        .split_right(NodeIndex::root(), 0.8, vec![RightPanel]);
 
     state
 }
